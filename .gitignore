@@ -1,0 +1,16 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Android
+local.properties
+*.iml
+.idea/
+*.keystore
+
+# IDE
+.DS_Store
+
+# Generated
+app/release/

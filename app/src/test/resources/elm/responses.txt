@@ -1,0 +1,58 @@
+# Real-format ELM327 response strings for use in tests.
+# Format: COMMAND | RAW_RESPONSE
+# Lines starting with # are comments.
+
+# Init responses
+ATZ | ELM327 v2.1\r\r>
+ATE0 | OK\r\r>
+ATL0 | OK\r\r>
+ATS0 | OK\r\r>
+ATH1 | OK\r\r>
+ATAT1 | OK\r\r>
+ATSP0 | OK\r\r>
+ATDPN | 6\r\r>
+ATRV | 12.4V\r\r>
+
+# PID responses with 7E8 header (ATH1 active)
+0100 | 7E8 06 41 00 BE 3E B8 11\r\r>
+0120 | 7E8 06 41 20 80 01 A0 01\r\r>
+010C | 7E8 04 41 0C 0C 84\r\r>
+010D | 7E8 03 41 0D 32\r\r>
+0105 | 7E8 03 41 05 69\r\r>
+
+# PID response without header (ATH0 mode)
+010C_no_header | 04 41 0C 0C 84\r\r>
+
+# PID response with extra spaces (some clones add spaces)
+010D_spaces | 7E8 03 41 0D 32 \r\r>
+
+# PID response with echo (ATE1 mode)
+010C_echo | 010C\r7E8 04 41 0C 0C 84\r\r>
+
+# Multi-frame VIN response (ISO-TP)
+0902 | 7E8 10 14 49 02 01 57 56\r7E8 21 57 55 5A 5A 5A 31\r7E8 22 32 33 34 35 36 37\r7E8 23 38 39 30 00 00 00\r\r>
+
+# Error responses
+NO_DATA | NO DATA\r\r>
+STOPPED | STOPPED\r\r>
+UNABLE_TO_CONNECT | UNABLE TO CONNECT\r\r>
+CAN_ERROR | CAN ERROR\r\r>
+BUS_BUSY | BUS BUSY\r\r>
+BUFFER_FULL | BUFFER FULL\r\r>
+UNKNOWN_CMD | ?\r>
+DATA_ERROR | <DATA ERROR\r\r>
+
+# DTC responses
+03_no_dtc | 7E8 02 43 00\r\r>
+03_one_dtc | 7E8 04 43 02 02 63\r\r>
+03_two_dtcs | 7E8 06 43 02 02 63 04 1A\r\r>
+
+# Aftertreatment 8B response (regen active)
+018B_active | 7E8 06 41 8B 01 00 05 DC\r\r>
+018B_inactive | 7E8 06 41 8B 00 00 05 DC\r\r>
+
+# DPF temperature 7C (inlet + outlet)
+017C | 7E8 09 41 7C 03 0C 2E 0C 60 00\r\r>
+
+# EGT 78 (bank 1 sensor 1 only)
+0178 | 7E8 09 41 78 01 0C 2E 00 00 00\r\r>

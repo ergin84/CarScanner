@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OBD Scanner</string>
+
+    <!-- Navigation -->
+    <string name="nav_connessione">Connessione</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_sensori">Sensori</string>
+    <string name="nav_dpf">DPF</string>
+    <string name="nav_errori">Errori</string>
+    <string name="nav_log">Log</string>
+    <string name="nav_strumenti">Strumenti</string>
+    <string name="nav_olio">Olio</string>
+    <string name="nav_iniettori">Iniettori</string>
+    <string name="nav_impostazioni">Impostazioni</string>
+
+    <!-- Connect screen -->
+    <string name="connetti">Connetti</string>
+    <string name="disconnetti">Disconnetti</string>
+    <string name="dispositivi_abbinati">Dispositivi abbinati</string>
+    <string name="nessun_dispositivo">Nessun dispositivo abbinato</string>
+    <string name="connessione_in_corso">Connessione in corso…</string>
+    <string name="inizializzazione">Inizializzazione…</string>
+    <string name="connesso">Connesso</string>
+    <string name="disconnesso">Disconnesso</string>
+    <string name="errore_connessione">Errore: %s</string>
+    <string name="crash_titolo">L\'app si è chiusa per un errore. Copia il testo e invialo per l\'analisi.</string>
+    <string name="copia">Copia</string>
+
+    <!-- Navigazione: menu Altro -->
+    <string name="nav_altro">Altro</string>
+    <string name="altro_sensori_desc">Tutti i PID supportati con valore live</string>
+    <string name="altro_log_desc">Log del traffico OBD: apri, filtra, condividi</string>
+    <string name="altro_strumenti_desc">Terminale ELM, DID Explorer, info veicolo</string>
+    <string name="altro_olio_desc">Vita olio, cambi, rischio diluizione</string>
+    <string name="altro_iniettori_desc">Confronto dei 4 cilindri</string>
+    <string name="altro_impostazioni_desc">Soglie, polling, sequenza init</string>
+
+    <!-- Log -->
+    <string name="aggiorna">Aggiorna</string>
+    <string name="elimina">Elimina</string>
+    <string name="indietro">Indietro</string>
+    <string name="nessun_log">Nessun log. Attiva "Registra log del traffico OBD" nella pagina Connessione e collegati all\'auto.</string>
+    <string name="log_spiegazione">Un file per ogni connessione. Tocca per aprirlo; condividi per inviarlo su Drive, Telegram, email…</string>
+    <string name="log_elimina_titolo">Eliminare questo log?</string>
+    <string name="log_cerca">Cerca comando o risposta (es. 0178)</string>
+    <string name="log_tab_righe">Righe</string>
+    <string name="log_tab_riepilogo">Riepilogo PID</string>
+    <string name="log_filtro_tutto">Tutto</string>
+    <string name="log_filtro_errori">Solo errori</string>
+    <string name="log_filtro_eventi">Eventi</string>
+    <string name="log_nessuna_riga">Nessuna riga corrisponde ai filtri.</string>
+    <string name="log_riepilogo_spiegazione">Per ogni comando: quante volte ha risposto, latenza media e quante risposte diverse. "CAMBIA" = il valore varia nel tempo: sono i segnali interessanti. Tocca una riga per vederne lo storico.</string>
+    <string name="permesso_bluetooth_mancante">Permesso "Dispositivi nelle vicinanze" non concesso: senza di esso l\'app non può usare l\'adattatore. Premi Connetti per richiederlo o abilitalo da Impostazioni → App.</string>
+    <string name="protocollo">Protocollo: %s</string>
+    <string name="tensione_batteria">Batteria: %s</string>
+    <string name="vin">VIN: %s</string>
+    <string name="avvia_log_auto">Registra log del traffico OBD</string>
+    <string name="connessione_auto">Connessione automatica</string>
+
+    <!-- Sensors screen -->
+    <string name="cerca_sensore">Cerca sensore…</string>
+    <string name="tutti_sensori">Tutti i sensori</string>
+    <string name="nessun_dato">–</string>
+    <string name="sensori_non_connesso">Collegati all\'auto: qui compaiono solo i sensori che la tua auto supporta.</string>
+    <string name="sensori_solo_grezzo">solo hex (nel log)</string>
+    <string name="non_supportato">Non supportato</string>
+
+    <!-- DTC screen -->
+    <string name="dtc_memorizzati">Memorizzati</string>
+    <string name="dtc_pendenti">Pendenti</string>
+    <string name="dtc_permanenti">Permanenti</string>
+    <string name="nessun_dtc">Nessun codice di errore</string>
+    <string name="cancella_dtc">Cancella DTC</string>
+    <string name="cancella_dtc_conferma_titolo">Cancella tutti i codici di errore?</string>
+    <string name="cancella_dtc_conferma_testo">Questa operazione cancellerà tutti i codici di errore memorizzati, i freeze frame e azzererà i monitor di prontezza. Eventuali problemi potrebbero non essere visibili alla successiva revisione finché i monitor non sono completati di nuovo.</string>
+    <string name="conferma">Conferma</string>
+    <string name="annulla">Annulla</string>
+    <string name="freeze_frame">Freeze frame</string>
+    <string name="monitor_prontezza">Monitor di prontezza</string>
+    <string name="completato">Completato</string>
+    <string name="non_completato">Non completato</string>
+    <string name="non_applicabile">N/A</string>
+    <string name="mil_accesa">MIL accesa</string>
+    <string name="mil_spenta">MIL spenta</string>
+
+    <!-- DPF screen -->
+    <string name="stato_dpf">Stato DPF</string>
+    <string name="regen_normale">NORMALE</string>
+    <string name="regen_sospettata">RISCALDAMENTO</string>
+    <string name="regen_attiva">RIGENERAZIONE IN CORSO</string>
+    <string name="regen_completata">COMPLETATA</string>
+    <string name="regen_interrotta">INTERROTTA</string>
+    <string name="temp_dpf_ingresso">Temp. ingresso DPF</string>
+    <string name="temp_dpf_uscita">Temp. uscita DPF</string>
+    <string name="pressione_dpf">Δp DPF</string>
+    <string name="carico_fuliggine">Carico fuliggine</string>
+    <string name="ultima_rigenerazione">Ultima rigenerazione</string>
+    <string name="storico_rigenerazioni">Storico rigenerazioni</string>
+    <string name="durata">Durata</string>
+    <string name="km_percorsi">Km percorsi</string>
+    <string name="temp_massima">Temp. massima</string>
+    <string name="esito">Esito</string>
+
+    <!-- Notifications -->
+    <string name="notifica_canale_obd">OBD Scanner</string>
+    <string name="notifica_canale_obd_desc">Stato connessione OBD</string>
+    <string name="notifica_canale_regen">Rigenerazione DPF</string>
+    <string name="notifica_canale_regen_desc">Avvisi rigenerazione filtro antiparticolato</string>
+    <string name="notifica_regen_in_corso">Rigenerazione DPF in corso</string>
+    <string name="notifica_regen_testo">Se puoi, non spegnere il motore. Durata: %s</string>
+    <string name="notifica_regen_completata">Rigenerazione DPF completata</string>
+    <string name="notifica_regen_completata_testo">Durata: %s, km percorsi: %s</string>
+    <string name="notifica_regen_interrotta">Rigenerazione DPF interrotta</string>
+    <string name="notifica_regen_interrotta_testo">Alla prossima occasione fai 15–20 minuti di guida extraurbana.</string>
+    <string name="notifica_soot_alto">Carico fuliggine elevato (%s%%)</string>
+    <string name="notifica_soot_alto_testo">Fai un giro extraurbano per avviare la rigenerazione.</string>
+
+    <!-- Logs screen -->
+    <string name="sessioni_log">Sessioni registrate</string>
+    <string name="nessuna_sessione">Nessuna sessione registrata</string>
+    <string name="condividi">Condividi</string>
+    <string name="esporta_wide">Esporta (wide)</string>
+    <string name="segna_momento">Segna momento</string>
+
+    <!-- Tools screen -->
+    <string name="terminale_elm">Terminale ELM</string>
+    <string name="did_explorer">DID Explorer</string>
+    <string name="info_veicolo">Info veicolo</string>
+    <string name="diagnostica_adattatore">Diagnostica adattatore</string>
+    <string name="test_minimo">Test al minimo</string>
+    <string name="prestazioni">Prestazioni</string>
+    <string name="invia">Invia</string>
+    <string name="comando_elm">Comando ELM327…</string>
+    <string name="header_target">Header target (es. 7E0)</string>
+    <string name="did_inizio">DID inizio (hex)</string>
+    <string name="did_fine">DID fine (hex)</string>
+    <string name="avvia_scansione">Avvia scansione</string>
+    <string name="stop_scansione">Stop</string>
+    <string name="salva_pid">Salva come PID</string>
+
+    <!-- Oil screen -->
+    <string name="vita_olio">Vita olio</string>
+    <string name="km_da_cambio">Km dall\'ultimo cambio</string>
+    <string name="giorni_da_cambio">Giorni dall\'ultimo cambio</string>
+    <string name="fuliggine_olio">Fuliggine nell\'olio</string>
+    <string name="pressione_olio">Pressione olio</string>
+    <string name="rischio_diluizione">Rischio diluizione (stima app)</string>
+    <string name="rischio_basso">Basso</string>
+    <string name="rischio_medio">Medio</string>
+    <string name="rischio_alto">Alto</string>
+    <string name="registro_cambi_olio">Registro cambi olio</string>
+    <string name="registra_cambio">Registra cambio</string>
+    <string name="olio_cambio">Olio cambio</string>
+    <string name="dati_non_disponibili">Dati non disponibili per questo veicolo</string>
+
+    <!-- Injectors screen -->
+    <string name="bilanciamento_iniettori">Bilanciamento iniettori</string>
+    <string name="cilindro">Cilindro %d</string>
+    <string name="avvia_test">Avvia test</string>
+    <string name="precondizioni">Precondizioni</string>
+    <string name="motore_caldo">Motore caldo (≥ 80°C)</string>
+    <string name="veicolo_fermo">Veicolo fermo</string>
+    <string name="nessuna_regen">Nessuna rigenerazione in corso</string>
+    <string name="media">Media: %s</string>
+    <string name="deviazione">Dev. std.: %s</string>
+    <string name="attenzione_iniettore">Correzione anomala: controllare iniettore</string>
+    <string name="storico_test">Storico test</string>
+
+    <!-- Settings screen -->
+    <string name="impostazioni">Impostazioni</string>
+    <string name="unita_misura">Unità di misura</string>
+    <string name="soglie_notifica">Soglie notifica</string>
+    <string name="frequenze_polling">Frequenze di polling</string>
+    <string name="multi_pid">Richiesta multi-PID (sperimentale)</string>
+    <string name="header_modo_22">Header default modo 22</string>
+    <string name="import_pid">Importa PID JSON</string>
+    <string name="export_pid">Esporta PID JSON</string>
+    <string name="tema">Tema</string>
+    <string name="soglia_temp_dpf">Soglia temperatura DPF rigenerazione (°C)</string>
+    <string name="soglia_soot">Soglia carico fuliggine allarme (%)</string>
+    <string name="soglia_vita_olio">Soglia vita olio avviso (%)</string>
+
+    <!-- General -->
+    <string name="caricamento">Caricamento…</string>
+    <string name="errore_generico">Errore: %s</string>
+    <string name="ok">OK</string>
+    <string name="salva">Salva</string>
+    <string name="chiudi">Chiudi</string>
+    <string name="minuti_abbreviato">min</string>
+    <string name="secondi_abbreviato">s</string>
+    <string name="km_abbreviato">km</string>
+
+    <!-- Statistiche -->
+    <string name="nav_statistiche">Statistiche</string>
+    <string name="altro_statistiche_desc">Km, consumi e spesa: oggi, 7 e 30 giorni</string>
+    <string name="stat_oggi">Oggi</string>
+    <string name="stat_7_giorni">7 giorni</string>
+    <string name="stat_30_giorni">30 giorni</string>
+    <string name="stat_esporta">Esporta CSV</string>
+    <string name="stat_distanza">Distanza</string>
+    <string name="stat_velocita_media">Velocità media</string>
+    <string name="stat_carburante">Carburante utilizzato</string>
+    <string name="stat_consumo">Consumo</string>
+    <string name="stat_costi">Costi</string>
+    <string name="stat_prezzo_attuale">Prezzo: %1$s €/L · tocca per cambiare</string>
+    <string name="stat_imposta_prezzo">Tocca per impostare il prezzo al litro</string>
+    <string name="stat_tempo_totale">Tempo totale</string>
+    <string name="stat_tempo_guida">In movimento</string>
+    <string name="stat_tempo_minimo">Al minimo</string>
+    <string name="stat_grafico_titolo">Distanza e consumo medio</string>
+    <string name="stat_viaggi">Viaggi (%1$d)</string>
+    <string name="stat_nessun_viaggio">Nessun viaggio nel periodo. I viaggi si registrano da soli quando l\'app è connessa e il motore è acceso.</string>
+    <string name="stat_consumo_non_supportato">La centralina non fornisce il consumo istantaneo (PID 01 5E): litri, L/100 km e costi non sono calcolabili.</string>
+    <string name="stat_nota_stima">Valori stimati dall\'app integrando velocità (01 0D) e consumo istantaneo (01 5E) letti via OBD: possono differire dal computer di bordo. I tratti percorsi con l\'app disconnessa non sono contati.</string>
+    <string name="stat_prezzo_carburante">Prezzo carburante</string>
+    <string name="stat_prezzo_spiegazione">Prezzo del gasolio al litro, usato per calcolare la spesa. Lascia vuoto per non calcolarla.</string>
+    <string name="stat_elimina_titolo">Eliminare i viaggi?</string>
+    <string name="stat_elimina_testo">Verranno eliminati tutti i viaggi del periodo \"%1$s\". L\'operazione non si può annullare.</string>
+    <string name="impostazioni_prezzo_carburante">Prezzo carburante (€/L)</string>
+    <string name="non_impostato">Non impostato</string>
+
+    <!-- Iniettori -->
+    <string name="inj_titolo">Iniettori: confronto cilindri</string>
+    <string name="inj_non_connesso">Non connesso: i valori si aggiornano solo con l\'adattatore collegato.</string>
+    <string name="inj_correzioni_titolo">Correzione per cilindro</string>
+    <string name="inj_cil_breve">Cil. %1$d</string>
+    <string name="inj_legenda_soglie">Sopra lo zero la centralina aggiunge gasolio al cilindro, sotto lo toglie. Soglie indicative: oltre ±%1$s attenzione, oltre ±%2$s anomala (%3$s). Non è una diagnosi.</string>
+    <string name="inj_non_supportato_titolo">Dato non ancora disponibile</string>
+    <string name="inj_non_supportato_testo">I PID OBD standard non hanno dati per cilindro sui diesel. Le correzioni iniettori sono nei DID Ford della centralina motore (modo 22), non ancora verificati su quest\'auto: nel file dei PID ci sono %1$d segnaposto con verified=false. Quando li avremo trovati con il DID Explorer le 4 barre si animeranno qui.</string>
+    <string name="inj_minimo_titolo">Stabilità del minimo</string>
+    <string name="inj_indiretto">Indicatore indiretto</string>
+    <string name="inj_minimo_solo_fermo">Le statistiche del minimo si calcolano a veicolo fermo.</string>
+    <string name="inj_minimo_spiegazione">Statistiche degli ultimi 60 s a veicolo fermo. Su un diesel common rail un iniettore che lavora diversamente fa oscillare il minimo, ma possono farlo anche EGR, aria falsa, sensori o volano bimassa. Soglie indicative (dev. std ≤ 10 stabile, ≤ 25 lieve oscillazione).</string>
+    <string name="inj_media">media</string>
+    <string name="inj_dev_std">dev. std</string>
+    <string name="inj_min">min</string>
+    <string name="inj_max">max</string>
+    <string name="inj_campioni">campioni</string>
+    <string name="inj_stabile">Stabile</string>
+    <string name="inj_lieve">Lieve oscillazione</string>
+    <string name="inj_oscilla">Oscilla</string>
+    <string name="inj_dati_insufficienti">Dati insufficienti</string>
+    <string name="inj_test_titolo">Test guidato al minimo (60 s)</string>
+    <string name="inj_pre_motore_acceso">Motore acceso</string>
+    <string name="inj_pre_clima">Consigliato: clima e utenze spente, nessun pedale premuto.</string>
+    <string name="inj_test_in_corso">Registrazione in corso… %1$d s rimanenti. Non toccare l\'acceleratore.</string>
+    <string name="inj_test_interrotto">Test interrotto: %1$s</string>
+    <string name="inj_nuovo_test">Nuovo test</string>
+    <string name="inj_risultato_giri">Giri: media %1$s, dev. std %2$s, min %3$s, max %4$s</string>
+    <string name="inj_risultato_senza_cilindri">Senza i DID Ford per cilindro il test misura solo la stabilità dei giri.</string>
+    <string name="inj_risultato_peggiore">Il cilindro %1$d è quello che si discosta di più dagli altri (%2$s %3$s). Valutazione indicativa, non una diagnosi.</string>
+    <string name="inj_salvato">Test salvato nello storico.</string>
+    <string name="inj_non_salvato">Test non salvato: lo storico conserva solo i test con i dati di tutti e 4 i cilindri.</string>
+    <string name="inj_storico">Storico test</string>
+
+    <!-- Strumenti: terminale e DID Explorer -->
+    <string name="tools_non_connesso">Non connesso: collegati all\'auto dalla pagina Connessione per usare gli strumenti.</string>
+    <string name="tools_polling_in_pausa">Polling sensori in pausa: l\'adattatore è dedicato allo strumento.</string>
+    <string name="terminale_aiuto">Solo comandi di lettura: modi 01 02 03 06 07 09 0A, UDS 19 / 21 / 22 e AT informativi (ATI, AT@1, ATRV, ATDP, ATDPN). Scrittura, routine e sessioni diagnostiche sono bloccate; la cancellazione DTC si fa dalla pagina Errori.</string>
+    <string name="did_aiuto">Scansione in sola lettura (servizio 22) dei DID di una centralina. Confronta i valori con quelli noti (es. Car Scanner) usando \"Valore cercato\", poi usa \"Monitora\" per vedere quali byte cambiano. Un DID salvato resta \"non verificato\" finché non lo confermi.</string>
+    <string name="did_non_connesso">Non connesso all\'auto. Vai su Connessione, collega l\'adattatore OBDII con il quadro acceso (meglio a motore acceso) e torna qui: la scansione usa la stessa connessione.</string>
+    <string name="did_pausa_ms">Pausa ms</string>
+    <string name="did_pausa_polling">Metti in pausa il polling dei sensori durante la scansione</string>
+    <string name="did_monitora">Monitora trovati</string>
+    <string name="did_stop_monitora">Ferma monitoraggio</string>
+    <string name="did_progresso">%1$d / %2$d letti · %3$d positivi · %4$d senza risposta</string>
+    <string name="did_negative">Risposte negative:</string>
+    <string name="did_valore_cercato">Valore cercato</string>
+    <string name="did_valore_cercato_aiuto">Es. 33 (soot %) o 8613 (km dal cambio olio): evidenzia i DID che contengono quel valore con le formule più comuni.</string>
+    <string name="did_solo_variabili">Solo DID che cambiano</string>
+    <string name="did_svuota">Svuota</string>
+    <string name="did_nessun_risultato">Nessun DID trovato. Avvia una scansione (con il motore acceso molti valori sono più significativi).</string>
+    <string name="did_letture">%1$d letture · %2$d byte variati</string>
+    <string name="did_salva_titolo">Salva DID %1$s (%2$s)</string>
+    <string name="did_salva_id">Id (scegli un placeholder o scrivine uno)</string>
+    <string name="did_salva_nome">Nome</string>
+    <string name="did_salva_formula">Formula (A, B, C… = byte dopo 62 DID)</string>
+    <string name="did_salva_anteprima">Valore attuale: %1$s</string>
+    <string name="did_salva_formula_errata">Formula non valida</string>
+    <string name="did_salva_unita">Unità</string>
+    <string name="did_salva_cilindro">Cilindro (1-4)</string>
+    <string name="did_salva_categoria">Categoria</string>
+    <string name="did_salva_verificato">Verificato sull\'auto: confrontato con un valore noto in più momenti diversi. Solo i DID verificati vengono letti durante il polling.</string>
+    <string name="pid_supportati_n">PID modo 01 supportati (%1$d)</string>
+    <string name="richieste_al_secondo">Richieste al secondo</string>
+    <string name="latenza_media">Tempo medio per richiesta</string>
+    <string name="diagnostica_aiuto">Valori misurati sul polling in corso. Un clone ELM327 tipico gestisce 5-20 richieste al secondo.</string>
+
+    <!-- DTC delle altre centraline (UDS 19 02) -->
+    <string name="dtc_moduli">Altre centraline</string>
+    <string name="dtc_moduli_aiuto">Lettura in sola lettura (UDS 19 02) dei codici memorizzati nelle altre centraline Ford raggiungibili dalla presa OBD. L\'elenco degli indirizzi è da verificare sull\'auto: \"nessuna risposta\" può voler dire modulo assente o su una rete non raggiungibile (MS-CAN). Questi codici non si cancellano dall\'app.</string>
+    <string name="dtc_moduli_scansiona">Scansiona centraline</string>
+    <string name="dtc_moduli_in_corso">Scansione in corso…</string>
+    <string name="dtc_moduli_nessuna_risposta">nessuna risposta</string>
+    <string name="dtc_moduli_nessun_dtc">nessun codice</string>
+    <string name="dtc_moduli_negativa">risposta negativa: %1$s</string>
+    <string name="dtc_moduli_errore">errore: %1$s</string>
+</resources>

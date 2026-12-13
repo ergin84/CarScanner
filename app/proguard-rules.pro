@@ -1,0 +1,3 @@
+-keep class it.ergin.obdscanner.** { *; }
+-keepattributes *Annotation*
+-dontwarn kotlinx.serialization.**
