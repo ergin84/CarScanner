@@ -296,4 +296,36 @@
     <string name="dtc_moduli_nessun_dtc">nessun codice</string>
     <string name="dtc_moduli_negativa">risposta negativa: %1$s</string>
     <string name="dtc_moduli_errore">errore: %1$s</string>
+    <!-- Pagina DPF: dati Ford (DID osservati) e grafici -->
+    <string name="dpf_non_connesso">Non connesso: i valori live non sono disponibili. Lo storico resta consultabile.</string>
+    <string name="dpf_sez_ultima_regen">Rigenerazione e LNT</string>
+    <string name="dpf_km_da_regen">Km dall\'ultima rigenerazione</string>
+    <string name="dpf_tempo_da_regen">Tempo dall\'ultima rigenerazione</string>
+    <string name="dpf_km_da_denox">Km dall\'ultimo DeNOx</string>
+    <string name="dpf_tempo_da_denox">Tempo dall\'ultimo DeNOx</string>
+    <string name="dpf_km_da_desox">Km dall\'ultimo DeSOx</string>
+    <string name="dpf_tempo_medio_regen">Tempo medio tra rigenerazioni</string>
+    <string name="dpf_regen_fallite">Rigenerazioni fallite consecutive</string>
+    <string name="dpf_codice_stato_regen">Stato rigenerazione (codice)</string>
+    <string name="dpf_temp_substrato">Temp. substrato DPF (stimata)</string>
+    <string name="dpf_temp_gas_stimata">Temp. gas DPF (stimata)</string>
+    <string name="dpf_grafico_temp_dpf">Temperatura DPF stimata *</string>
+    <string name="dpf_grafico_temp_substrato_max">Temperatura substrato DPF massima *</string>
+    <string name="dpf_sez_fuliggine_temp">Fuliggine, temperature e pressione</string>
+    <string name="dpf_soot_open">Fuliggine open loop</string>
+    <string name="dpf_soot_closed">Fuliggine closed loop</string>
+    <string name="dpf_egt_n">EGT %1$d</string>
+    <string name="dpf_nota_verifica">* Dati Ford letti da DID osservati sull\'auto e confrontati con Car Scanner: significato e scala sono ancora da verificare (la scala della fuliggine in g/L è dedotta).</string>
+    <string name="dpf_sez_live">Ultimi 15 minuti</string>
+    <string name="dpf_grafico_egt">Temperature gas di scarico (01 78)</string>
+    <string name="dpf_grafico_dp">Δp DPF (01 7A)</string>
+    <string name="dpf_grafico_soot">Fuliggine DPF *</string>
+    <string name="dpf_grafico_egt_max">EGT massima</string>
+    <string name="dpf_sez_storico">Andamento nel tempo</string>
+    <string name="dpf_storico_vuoto">Nessun dato storico: i campioni si registrano ogni minuto mentre l\'app è collegata all\'auto.</string>
+    <string name="dpf_nota_marcatori">Le linee verticali rosse indicano le rigenerazioni registrate.</string>
+    <string name="dpf_nessuna_regen_registrata">Nessuna rigenerazione registrata</string>
+    <string name="regen_esito_completata">Completata</string>
+    <string name="regen_esito_interrotta">Interrotta</string>
+    <string name="regen_esito_contatore">Rilevata dall\'azzeramento del contatore km (da verificare)</string>
 </resources>

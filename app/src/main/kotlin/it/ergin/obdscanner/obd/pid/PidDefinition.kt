@@ -17,6 +17,8 @@ data class PidDefinition(
     val valueLabels: Map<Int, String>? = null,
     /** Cifre decimali con cui mostrare il valore. */
     val decimals: Int = 1,
+    /** false per i DID costruttore osservati ma con significato/scala non confermati. */
+    val verified: Boolean = true,
     val decoder: ((ByteArray) -> Double?)? = null,
 ) {
     /**

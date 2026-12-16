@@ -1,5 +1,43 @@
 # Changelog
 
+## 2026-12-16 — DID Ford dal log Bluetooth di Car Scanner
+
+### Aggiunto
+- **DID Ford in `ford_t7ce.json`** (tutti `verified:false`), ricavati dal log HCI btsnoop del telefono mentre
+  Car Scanner leggeva l'auto: `0614` distanze da rigenerazione / DeNOx / DeSOx (0,1 km), `0616` minuti da
+  rigenerazione / DeNOx, `0542` km dal cambio olio, `054B` vita olio %, `0610` massa fuliggine open/closed loop
+  (grezza, scala sconosciuta). Indizio forte: `0542` e `0614` E-F crescono entrambi di ~605 km rispetto ai valori
+  Car Scanner del 2026-12-10. Altri 22 DID letti da Car Scanner aggiunti come candidati grezzi `TODO(verify)`.
+- Trascrizioni reali (17.400 scambi, ELM327 v1.5) nel formato raw_traffic dell'app:
+  `test/resources/elm/carscanner_btsnoop_20261216_{a,b}.csv` (VIN mascherato: seriale sostituito con F000000).
+- `FordDidCaptureTest`: formule del JSON sulle risposte reali; ogni DID del JSON ha una risposta positiva nel log.
+- Nota: il PCM **non** supporta i PID 01 `7C` (temperatura DPF) e `8B` (flag rigenerazione).
+- **Campo `observed` nel JSON PID costruttore**: DID che risponde sull'auto ma con significato non confermato.
+  Viene interrogato (prima solo `verified`) e mostrato con "(da verificare)". Attivo per 0614, 0616, 0610, 0611,
+  0542, 054B (6 richieste lente).
+- **Pagina DPF rifatta**: km/tempo da rigenerazione, DeNOx, DeSOx, fuliggine open/closed (grezza), EGT 1-3, Δp;
+  grafici live ultimi 15 min (EGT, Δp, fuliggine); grafici storici 24 h / 7 g / 30 g (km e tempo da
+  rigenerazione, fuliggine, EGT max, km da DeNOx) con le rigenerazioni come linee verticali.
+- `DpfMonitor`: serie live in memoria, campione al minuto in Room (tabella `dpf_samples`, DB v3 con
+  `MIGRATION_2_3`, conservazione 180 giorni); rigenerazione dedotta anche dall'azzeramento del contatore
+  km (anche ad app scollegata), esito `COUNTER_RESET` `TODO(verify)`.
+
+- **Nomi dei DID dalle schermate di Car Scanner del 2026-12-10** (ordine dell'elenco = ordine delle richieste nel
+  log): `0610` = fuliggine open/closed/max/min (scala /1000 g/L dedotta), `0612` temperatura substrato DPF °C,
+  `0613` temperatura gas DPF stimata, `0615` portata gas stimata, `060F` stato rigenerazione (codice), `0611`
+  rigenerazioni fallite, `0617` A-B tempo medio tra rigenerazioni, `053F` giorni dal cambio olio (/65,536),
+  `0415` pressione olio grezza, `0370` MAP alta risoluzione (/4), `050F` posizione regolatore turbo, `0522`/`051C`
+  temperature gasolio/aria sovralimentazione (A-40), altri DID motore. Tutti `verified:false`.
+- Pagina DPF: temperatura substrato e gas stimate (grafico live + storico del massimo), tempo medio tra
+  rigenerazioni, rigenerazioni fallite, codice stato; fuliggine in g/L. DB v4 (`MIGRATION_3_4`).
+- `RegenDetector`: se arriva la temperatura del substrato DPF diventa l'unica fonte di temperatura (01 78 ignorato).
+
+### Corretto
+- Le rigenerazioni rilevate non venivano mai salvate nello storico (repository mai collegato).
+- `RegenDetector` restava in COMPLETED/INTERRUPTED per sempre: ora `acknowledge()` torna a NORMAL dopo 2 min.
+- A fine sessione una rigenerazione attiva viene marcata INTERROTTA (`onEngineOff` non era mai chiamato).
+- La pagina DPF leggeva `01_7C`, non supportato da quest'auto.
+
 ## 2026-12-10 — PID J1979 completi, DID Explorer, DTC altre centraline
 
 ### Aggiunto

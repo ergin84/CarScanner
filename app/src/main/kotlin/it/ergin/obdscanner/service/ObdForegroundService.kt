@@ -15,6 +15,7 @@ import it.ergin.obdscanner.R
 import it.ergin.obdscanner.data.AppPreferences
 import it.ergin.obdscanner.data.SessionDao
 import it.ergin.obdscanner.data.SessionEntity
+import it.ergin.obdscanner.dpf.DpfMonitor
 import it.ergin.obdscanner.dpf.RegenDetector
 import it.ergin.obdscanner.dpf.RegenPhase
 import it.ergin.obdscanner.elm.ElmSession
@@ -81,6 +82,7 @@ class ObdForegroundService : Service() {
     @Inject lateinit var vehicleStatusRepository: VehicleStatusRepository
     @Inject lateinit var liveDataRepository: LiveDataRepository
     @Inject lateinit var regenDetector: RegenDetector
+    @Inject lateinit var dpfMonitor: DpfMonitor
     @Inject lateinit var appPreferences: AppPreferences
     @Inject lateinit var sessionDao: SessionDao
     @Inject lateinit var tripDao: TripDao
@@ -300,6 +302,7 @@ class ObdForegroundService : Service() {
         scheduler.readings.collect { reading ->
             trips.onReading(reading)
             regenDetector.onReading(reading)
+            dpfMonitor.onReading(reading)
             val phase = regenDetector.state.value.phase
             if (phase != lastRegenPhase) {
                 logger?.logEvent("REGEN_PHASE", "$lastRegenPhase -> $phase")
@@ -389,6 +392,8 @@ class ObdForegroundService : Service() {
             tripRecorder = null
             runCatching { recorder.finish(System.currentTimeMillis()) }
         }
+        // Rigenerazione attiva → INTERROTTA e salvata nello storico.
+        runCatching { dpfMonitor.onSessionEnd() }
         elmGateway.detach()
         pollingScheduler?.stop()
         pollingScheduler = null

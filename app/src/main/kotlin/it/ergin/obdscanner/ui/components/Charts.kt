@@ -124,6 +124,8 @@ data class LineSeries(val label: String, val color: Color, val points: List<Pair
 /**
  * Grafico a più linee con asse tempo comune (ultimi [windowMs]). Se [centerOnZero]
  * l'asse Y è simmetrico attorno a 0 (utile per le correzioni degli iniettori).
+ * [markersMs]: linee verticali (es. rigenerazioni) nel colore [markerColor].
+ * [startLabel]: etichetta dell'inizio asse X (default "-N s").
  */
 @Composable
 fun MultiLineChart(
@@ -134,6 +136,9 @@ fun MultiLineChart(
     height: Dp = 180.dp,
     centerOnZero: Boolean = false,
     unit: String = "",
+    markersMs: List<Long> = emptyList(),
+    markerColor: Color = MaterialTheme.colorScheme.error,
+    startLabel: String? = null,
 ) {
     val textMeasurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -176,8 +181,12 @@ fun MultiLineChart(
             )
             drawLabel(textMeasurer, axisLabel(v) + if (i == 4) " $unit" else "", labelStyle, Offset(2f, y), alignEnd = false)
         }
+        markersMs.filter { it in from..nowMs }.forEach { t ->
+            val x = left + ((t - from).toFloat() / windowMs) * w
+            drawLine(markerColor, Offset(x, top), Offset(x, top + h), strokeWidth = 2.dp.toPx())
+        }
         val secs = windowMs / 1000
-        drawLabel(textMeasurer, "-$secs s", labelStyle, Offset(left, top + h + 8.dp.toPx()), alignEnd = false)
+        drawLabel(textMeasurer, startLabel ?: "-$secs s", labelStyle, Offset(left, top + h + 8.dp.toPx()), alignEnd = false)
         drawLabel(textMeasurer, "ora", labelStyle, Offset(size.width, top + h + 8.dp.toPx()), alignEnd = true)
 
         series.forEach { s ->

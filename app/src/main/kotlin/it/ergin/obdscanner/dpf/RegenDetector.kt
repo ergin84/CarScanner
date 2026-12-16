@@ -21,6 +21,13 @@ class RegenDetector @Inject constructor() {
     private var tempAboveThresholdSinceMs: Long? = null
     private var tempBelowThresholdSinceMs: Long? = null
 
+    /**
+     * Quando arriva la temperatura del substrato DPF (DID Ford 0612, osservato) diventa l'unica
+     * fonte di temperatura: mescolarla con l'EGT 01 78 farebbe ripartire i contatori a ogni lettura.
+     * TODO(verify): soglia adatta al substrato durante una rigenerazione reale.
+     */
+    private var hasSubstrateTemp = false
+
     /** Call with each new reading; detector updates state machine accordingly. */
     fun onReading(reading: Reading) {
         val now = System.currentTimeMillis()
@@ -39,7 +46,12 @@ class RegenDetector @Inject constructor() {
                 }
             }
 
-            "01_7C", "01_78" -> {
+            "01_7C", "01_78", DpfPids.SUBSTRATE_TEMP -> {
+                if (reading.pidId == DpfPids.SUBSTRATE_TEMP) {
+                    hasSubstrateTemp = true
+                } else if (hasSubstrateTemp) {
+                    return
+                }
                 val temp = reading.value
                 when (current.phase) {
                     RegenPhase.NORMAL, RegenPhase.SUSPECTED -> {
@@ -91,10 +103,25 @@ class RegenDetector @Inject constructor() {
         }
     }
 
+    /**
+     * COMPLETED/INTERRUPTED → NORMAL (§10), dopo che l'evento è stato salvato nello storico:
+     * senza questo passaggio la rigenerazione successiva non verrebbe più rilevata.
+     */
+    fun acknowledge() {
+        val phase = _state.value.phase
+        if (phase == RegenPhase.COMPLETED || phase == RegenPhase.INTERRUPTED) {
+            // Non è un reset di sessione: la fonte di temperatura scelta resta valida.
+            _state.value = RegenState()
+            tempAboveThresholdSinceMs = null
+            tempBelowThresholdSinceMs = null
+        }
+    }
+
     fun reset() {
         _state.value = RegenState()
         tempAboveThresholdSinceMs = null
         tempBelowThresholdSinceMs = null
+        hasSubstrateTemp = false
     }
 
     private fun transition(newPhase: RegenPhase, now: Long, current: RegenState) {

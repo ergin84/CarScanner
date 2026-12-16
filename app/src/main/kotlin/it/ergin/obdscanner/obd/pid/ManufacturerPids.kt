@@ -22,12 +22,20 @@ data class ManufacturerPidJson(
     val min: Double = 0.0,
     val max: Double = 100.0,
     val verified: Boolean = false,
+    /**
+     * Il DID risponde sull'auto reale (visto nei log) ma il significato o la scala non sono
+     * confermati: viene interrogato e mostrato con l'etichetta "da verificare".
+     */
+    val observed: Boolean = false,
     val category: String = "manufacturer",
     @SerialName("cylinder") val cylinder: Int? = null,
     val note: String? = null,
 ) {
     /** Un placeholder ha il DID ancora da scoprire ("XXXX"). */
     val isPlaceholder: Boolean get() = did.any { it !in '0'..'9' && it.uppercaseChar() !in 'A'..'F' }
+
+    /** Da interrogare nel polling: DID reale e confermato o almeno osservato sull'auto. */
+    val isPollable: Boolean get() = !isPlaceholder && (verified || observed)
 }
 
 @Serializable
@@ -120,7 +128,7 @@ object ManufacturerPids {
             mode = p.mode,
             pid = p.did.uppercase(),
             header = p.header.uppercase(),
-            name = p.name,
+            name = if (p.verified) p.name else "${p.name} (da verificare)",
             unit = p.unit,
             minValue = p.min,
             maxValue = p.max,
@@ -128,11 +136,12 @@ object ManufacturerPids {
             priority = if (p.category == "injectors") PidPriority.FAST else PidPriority.SLOW,
             category = p.category,
             cylinder = p.cylinder,
+            verified = p.verified,
             decoder = { bytes -> FormulaEvaluator.evaluate(formula, bytes) },
         )
     }
 
-    /** Solo i PID con `verified: true` e DID reale diventano definizioni interrogate. */
+    /** Solo i PID con DID reale e `verified` o `observed` diventano definizioni interrogate. */
     fun load(context: Context): List<PidDefinition> =
-        loadJson(context).filter { it.verified && !it.isPlaceholder }.map(::toDefinition)
+        loadJson(context).filter { it.isPollable }.map(::toDefinition)
 }

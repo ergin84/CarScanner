@@ -8,6 +8,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import it.ergin.obdscanner.data.*
+import it.ergin.obdscanner.dpf.DpfSampleDao
 import it.ergin.obdscanner.dpf.RegenDao
 import it.ergin.obdscanner.injectors.InjectorTestDao
 import it.ergin.obdscanner.trips.TripDao
@@ -21,7 +22,7 @@ object AppModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): AppDatabase {
         return Room.databaseBuilder(context, AppDatabase::class.java, "obd_scanner.db")
-            .addMigrations(MIGRATION_1_2)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
             .fallbackToDestructiveMigration()
             .build()
     }
@@ -43,6 +44,9 @@ object AppModule {
 
     @Provides
     fun provideTripDao(db: AppDatabase): TripDao = db.tripDao()
+
+    @Provides
+    fun provideDpfSampleDao(db: AppDatabase): DpfSampleDao = db.dpfSampleDao()
 
     @Provides
     @Singleton
